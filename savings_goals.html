@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Savings Goals</title>
+    <style>
+        /* General Body Styling */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Center headings */
+center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #2c3e50;
+    margin: 10px 0;
+    font-size: 36px;
+}
+
+hr {
+    border: 0;
+    height: 2px;
+    background: #3498db;
+    width: 60%;
+    margin: 15px 0;
+}
+
+/* Buttons */
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+/* Form Styling */
+form {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+form p {
+    margin-bottom: 15px;
+}
+
+form label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="date"],
+form button {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+form input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+    outline: none;
+}
+
+/* Navigation Links */
+p a {
+    text-decoration: none;
+    color: #3498db;
+    font-weight: bold;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+p a:hover {
+    color: #2980b9;
+}
+
+/* Goals List Cards */
+.goal-card {
+    background: #ffffff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin: 10px auto;
+    max-width: 450px;
+    transition: 0.3s;
+}
+
+.goal-card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.goal-card p {
+    margin: 5px 0;
+    font-size: 15px;
+}
+
+.goal-card strong {
+    color: #2c3e50;
+}
+
+    </style>
+</head>
+<body>
+
+    <center>
+        <h1>Set Your Savings Goal</h1>
+        <hr width="60%">
+    </center>
+
+    <!-- New Goal Button -->
+    <p style="text-align: center;">
+        <a href="/savings_goals"><button type="button">+ New Goal</button></a>
+    </p>
+     
+    <!-- Goal Form -->
+    <form method="POST" action="{{ url_for('savings_goals') }}">
+        <p>
+            <label for="goal_name">Goal Name:</label><br>
+            <input type="text" id="goal_name" name="goal_name" required>
+        </p>
+
+        <p>
+            <label for="start_date">Start Date:</label><br>
+            <input type="date" id="start_date" name="start_date" required>
+        </p>
+
+        <p>
+            <label for="end_date">End Date:</label><br>
+            <input type="date" id="end_date" name="end_date" required>
+        </p>
+
+        <p>
+            <label for="target_amount">Target Amount (₹):</label><br>
+            <input type="number" id="target_amount" name="target_amount" step="0.01" required>
+        </p>
+
+        <p>
+            <label for="current_savings">Current Savings (₹):</label><br>
+            <input type="number" id="current_savings" name="current_savings" step="0.01" required>
+        </p>
+
+        <p>
+            <label for="user_id">User ID:</label><br>
+            <input type="number" id="user_id" name="user_id" required>
+        </p>
+
+        <p>
+            <button type="submit">Save Goal</button>
+        </p>
+    </form>
+
+    <br>
+    <center>
+    <p><a href="{{ url_for('view_goals') }}">Go to goals</a> |</p> <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    </center>
+
+</body>
+</html>

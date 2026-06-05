@@ -1,0 +1,105 @@
+/* Reset default margin and padding */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff;
+}
+
+/* Container for both sections */
+.container {
+    display: flex;
+    height: 100vh; /* Full viewport height */
+}
+
+/* Left Section */
+.left-section {
+    flex: 1;
+    padding: 30px;
+    background-color: #e6f2ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left-section h1 {
+    color: #004466;
+    margin-bottom: 10px;
+}
+
+.left-section h2 {
+    margin-bottom: 30px;
+}
+
+/* Signup Form */
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.signup-form input {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 80%;
+    box-sizing: border-box; /* Include padding in width */
+}
+
+.signup-form button {
+    width: 80%;          /* shrink to content */
+    padding: 8px 20px;    /* smaller but comfortable */
+    font-size: 14px;      /* smaller text */
+    background-color: #004466;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.signup-form button:hover {
+    background-color: #006699;
+}
+
+.login-link {
+    margin-top: 20px;
+}
+
+/* Right Section */
+.right-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+.right-section img {
+    width: 100%;         /* Fill half of the page width */
+    height: auto;        /* Maintain original aspect ratio */
+    max-height: 1000px;  /* Increased max height */
+    object-fit: contain;  /* Keep the entire image visible without zoom */
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Stack sections vertically */
+        height: auto;
+    }
+
+    .left-section, .right-section {
+        flex: none;
+        width: 100%;
+        height: auto; /* Let height adjust automatically */
+        padding: 30px;
+    }
+
+    .right-section img {
+        width: 100%;
+        height: 600px;  /* Increased fixed height on mobile */
+        object-fit: cover;
+    }
+}

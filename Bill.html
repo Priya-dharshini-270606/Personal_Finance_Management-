@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bill Management</title>
+  <style>
+    /* General Body Styling */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Centering everything inside the center tag */
+center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Main Heading */
+h1 {
+    color: #2c3e50;
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+/* Horizontal line */
+hr {
+    border: 0;
+    height: 2px;
+    background: #3498db;
+    margin: 15px 0;
+    width: 50%;
+}
+
+/* Navigation Links */
+p a {
+    text-decoration: none;
+    color: #3498db;
+    font-weight: bold;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+p a:hover {
+    color: #2980b9;
+}
+
+/* Form Styling */
+form {
+    background: #ffffff;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    width: 400px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table td {
+    padding: 10px 5px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    margin-top: 3px;
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+/* Preview Div */
+div {
+    background: #ecf0f1;
+    padding: 15px 20px;
+    border-radius: 10px;
+    width: 400px;
+    margin-bottom: 20px;
+}
+
+div h3 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+/* Transactions Table */
+table {
+    background: #ffffff;
+    width: 90%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+table th {
+    background-color: #3498db;
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tr:hover {
+    background-color: #d6eaf8;
+}
+
+  </style>
+</head>
+<body>
+
+  <center>
+    <h1>Bill Management</h1>
+    <hr width="50">
+  
+
+  <!-- Navigation -->
+  <p>
+    <a href="/category">Categories</a> |
+    <a href="/Budget">Budget</a>  |
+    <a href="/dashboard">Go to dashboard</a>
+  </p>
+
+  <!-- Form Title -->
+  <h2>Add a New Bill</h2>
+
+<form method="POST" action="/Bill">
+  <table cellpadding="10">
+    <tr>
+      <td>User ID:</td>
+      <td><input type="text" name="userId" required></td>
+    </tr>
+    <tr>
+      <td>Bill Type:</td>
+      <td><input type="text" name="billType" required></td>
+    </tr>
+    <tr>
+      <td>Due Date:</td>
+      <td><input type="date" name="dueDate" required></td>
+    </tr>
+    <tr>
+      <td>Amount:</td>
+      <td><input type="number" name="amount" step="0.01" required></td>
+    </tr>
+    <tr>
+      <td>Status:</td>
+      <td>
+        <select name="status" required>
+          <option value="Pending">Pending</option>
+          <option value="Paid">Paid</option>
+          <option value="Overdue">Overdue</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" >
+        <button type="submit">Add Bill</button>
+      </td>
+    </tr>
+  </table>
+</form>
+
+
+  <!-- Static Displaying of Bill (Preview) -->
+  <hr>
+  <div>
+    <h3>Entered Bill Details (Preview)</h3>
+    {% if selected_bill %}
+      <p><strong>Bill ID:</strong><br>{{ selected_bill[0] }}</p>
+      <p><strong>Bill Type:</strong><br>{{ selected_bill[1] }}</p>
+      <p><strong>Due Date:</strong><br>{{ selected_bill[2] }}</p>
+      <p><strong>Amount:</strong><br>₹{{ selected_bill[3] }}</p>
+      <p><strong>Status:</strong><br>{{ selected_bill[4] }}</p>
+    {% else %}
+      <p>No bill has been added yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- All Transactions Table -->
+  {% if transactions %}
+    <hr>
+    <h3>All Transactions for Selected Account</h3>
+    <table border="1" cellpadding="5">
+      <thead>
+        <tr>
+          <th>Transaction ID</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Description</th>
+          <th>Date</th>
+          <th>User ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for txn in transactions %}
+          <tr>
+            <td>{{ txn[0] }}</td>
+            <td>{{ txn[1] }}</td>
+            <td>{{ txn[2] }}</td>
+            <td>{{ txn[3] }}</td>
+            <td>{{ txn[4] }}</td>
+            <td>{{ txn[5] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</center>
+
+</body>
+</html>

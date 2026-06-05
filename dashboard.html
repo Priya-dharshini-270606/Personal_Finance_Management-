@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        /* Reset & Body */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #004466;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: #004466;
+            padding: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 5px 10px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #006699;
+        }
+
+        /* Main Content */
+        .container {
+            padding: 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .overview {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #e6f2ff;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1 1 250px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #004466;
+        }
+
+        .card p {
+            font-size: 22px;
+            font-weight: bold;
+            color: #006699;
+        }
+
+        /* Quick Actions */
+        .actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .actions a {
+            display: inline-block;
+            padding: 12px 20px;
+            background-color: #004466;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .actions a:hover {
+            background-color: #006699;
+        }
+
+        /* Recent Transactions Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 50px;
+        }
+
+        table th, table td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #004466;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #e6f2ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .overview, .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                width: 80%;
+            }
+            .actions a {
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <a href="{{ url_for('user_details') }}">User Details</a>
+    <a href="{{ url_for('view_profile') }}">View Profile</a>
+    <a href="{{ url_for('add_account') }}">Account</a>
+    <a href="{{ url_for('Bill') }}">Bill</a>
+    <a href="{{ url_for('add_transaction') }}">Transaction</a>
+    <a href="{{ url_for('category') }}">Category</a>
+    <a href="{{ url_for('savings_goals') }}">Savings Goal</a>
+    <a href="{{ url_for('view_goals') }}">View Goal</a>
+    <a href="{{ url_for('Budget') }}">Budget</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+    <h1>Welcome, {{ user_name }}!</h1>
+    <p><strong>You have signed in successfully.</strong></p>
+
+    <!-- Overview Cards -->
+    <div class="overview">
+        <div class="card">
+            <h3>Total Balance</h3>
+            <p>$12,500</p>
+        </div>
+        <div class="card">
+            <h3>Monthly Expenses</h3>
+            <p>$2,300</p>
+        </div>
+        <div class="card">
+            <h3>Savings Goal</h3>
+            <p>75% Complete</p>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="actions">
+        <a href="{{ url_for('add_transaction') }}">Add Transaction</a>
+        <a href="{{ url_for('add_account') }}">Add Account</a>
+        <a href="{{ url_for('Bill') }}">Add Bill</a>
+        <a href="{{ url_for('view_goals') }}">View Goals</a>
+    </div>
+
+    <!-- Recent Transactions -->
+    <h3 style="text-align:center;">Recent Transactions</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>2025-10-07</td>
+                <td>Food</td>
+                <td>Lunch</td>
+                <td>$15</td>
+            </tr>
+            <tr>
+                <td>2025-10-06</td>
+                <td>Transport</td>
+                <td>Bus Ticket</td>
+                <td>$2</td>
+            </tr>
+            <tr>
+                <td>2025-10-05</td>
+                <td>Entertainment</td>
+                <td>Movie</td>
+                <td>$12</td>
+            </tr>
+            <tr>
+                <td>2025-10-04</td>
+                <td>Shopping</td>
+                <td>Groceries</td>
+                <td>$50</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
