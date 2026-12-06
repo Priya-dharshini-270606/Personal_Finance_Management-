@@ -30,7 +30,6 @@ Users can add income and expenses, view transaction details, and manage their fi
 
 - **HTML** – Structures the web pages.
 - **CSS** – Styles the interface and manages the page layout.
-- **JavaScript** – Handles client-side interactions and dynamic functionality.
 - **Python Flask** – Handles backend routes, application logic, and HTTP requests.
 - **MySQL** – Stores and manages financial transaction records.
 
