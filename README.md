@@ -38,7 +38,7 @@ Users can add income and expenses, view transaction details, and manage their fi
 ```text
 User
   ↓
-Frontend Interface (HTML, CSS, JavaScript)
+Frontend Interface (HTML, CSS)
   ↓
 Flask Backend
   ↓
